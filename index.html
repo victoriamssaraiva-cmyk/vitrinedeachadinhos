@@ -197,7 +197,7 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
     if(url){ a.href=url; a.target='_blank'; a.rel='noopener sponsored'; }
     var pic=el('div','pic');
     var img=safeImg(p.img);
-    if(img){ var i=el('img'); i.src=img; i.alt=p.nome||''; i.loading='lazy'; i.referrerPolicy='no-referrer'; pic.appendChild(i); }
+    if(img){ var i=el('img'); i.referrerPolicy='no-referrer'; i.loading='lazy'; i.alt=p.nome||''; i.src=img; pic.appendChild(i); }
     else pic.appendChild(el('span','ini',(p.nome||'?').trim().charAt(0).toUpperCase()));
     var old=Number(p.precoAntigo), now=Number(p.preco);
     var dias = p.data ? Math.floor((Date.now()-new Date(p.data+'T12:00:00').getTime())/864e5) : 0;
