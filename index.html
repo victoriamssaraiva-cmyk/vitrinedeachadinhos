@@ -140,7 +140,7 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
 }
 </script>
 
-<!-- PRODUTOS: um por linha. cat: casa | beleza | ela | ele. mkt: shopee | mercadolivre | shein -->
+<!-- PRODUTOS: um por linha. cat: casa | beleza | ela | ele | eletronicos. mkt: shopee | mercadolivre | shein -->
 <script id="produtos" type="application/json">
 [
 {"id": "casa-cesto-bambu", "nome": "Cesto de roupa em bambu com tampa e alças", "img": "img/cesto-bambu.jpg", "preco": 63.99, "precoAntigo": 99.99, "cat": "casa", "mkt": "shopee", "link": "https://s.shopee.com.br/3B9LNIplSO", "maisVendido": false, "data": "2026-11-28"},
@@ -169,6 +169,7 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
     {id:'beleza', label:'Beleza e cuidados', title:'Beleza e cuidados', filter:function(p){return p.cat==='beleza';}},
     {id:'look-ela', label:'Look ela', title:'Look ela', filter:function(p){return p.cat==='ela';}},
     {id:'look-ele', label:'Look ele', title:'Look ele', filter:function(p){return p.cat==='ele';}},
+    {id:'eletronicos', label:'Eletrônicos', title:'Eletrônicos', filter:function(p){return p.cat==='eletronicos';}},
     {id:'pedidos', label:'Procura algo? Peça aqui', title:'Pedido personalizado', pedido:true}
   ];
   var DIAS_VALIDADE = 7; // depois disso o selo de desconto some e o cartão pede para conferir o preço
