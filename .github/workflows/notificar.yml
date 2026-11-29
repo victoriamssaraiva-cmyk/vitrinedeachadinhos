@@ -1,0 +1,28 @@
+name: Notificar ofertas relâmpago
+on:
+  schedule:
+    - cron: '0 15 * * *'   # 12h (Brasília)
+    - cron: '0 23 * * *'   # 20h (Brasília)
+  workflow_dispatch: {}
+permissions:
+  contents: write
+jobs:
+  notificar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: node scripts/notificar.mjs
+        env:
+          ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+      - name: Guardar quais já foram avisadas
+        run: |
+          if [ -n "$(git status --porcelain notificados.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add notificados.json
+            git commit -m "Ofertas relâmpago avisadas"
+            git push
+          fi

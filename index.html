@@ -221,6 +221,7 @@ header{background:rgba(24,19,36,.72);-webkit-backdrop-filter:blur(14px);backdrop
 @media (prefers-reduced-motion: reduce){.bell svg{animation:none}}
 .belltip{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;max-width:480px;margin:0 auto;background:#241D36;border:1px solid var(--line);color:var(--fg);padding:12px 14px;border-radius:14px;font-size:.86rem;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 .bell[hidden],.belltip[hidden]{display:none}
+.flash{position:absolute;bottom:8px;right:8px;background:#FFD447;color:#2A1F00;font-size:.64rem;font-weight:800;padding:3px 7px;border-radius:5px;box-shadow:0 0 12px rgba(255,212,71,.6)}
 </style>
 </head>
 <body>
@@ -414,6 +415,7 @@ header{background:rgba(24,19,36,.72);-webkit-backdrop-filter:blur(14px);backdrop
     if(d.on) pic.appendChild(el('span','stamp','-'+d.pct+'%'));
     if(p.maisVendido) pic.appendChild(el('span','hot','Top'));
     if(p.comboVic) pic.appendChild(el('span','vicpick','Indicação da Vic'));
+    if(p.relampago && !d.velho) pic.appendChild(el('span','flash','⚡ Relâmpago'));
     a.appendChild(pic);
     var info=el('div','info');
     if(MKT[p.mkt]) info.appendChild(el('span','mkt '+p.mkt, MKT[p.mkt]));
