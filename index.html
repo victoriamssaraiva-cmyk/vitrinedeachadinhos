@@ -211,6 +211,16 @@ nav a.navt:active .ic{transform:scale(.94)}
 body{--pa:#7C3AED66;--pb:#3B82F655;background:radial-gradient(70% 45% at 100% 0%,var(--pa),transparent 70%),radial-gradient(70% 45% at 0% 100%,var(--pb),transparent 70%),#15111F;background-attachment:fixed;min-height:100vh}
 header{background:rgba(24,19,36,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .sec-head .eyebrow{color:var(--accent)}
+
+/* Sininho de notificações */
+.bell{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:rgba(255,255,255,.06);color:var(--fg);border-radius:999px;padding:8px 12px;font:600 .78rem var(--body);cursor:pointer;flex:none;white-space:nowrap}
+.bell svg{width:16px;height:16px;color:#FFD447;transform-origin:50% 10%;animation:ring 3.5s ease-in-out infinite}
+.bell.on{background:linear-gradient(130deg,#7C3AED,#3B82F6);border-color:transparent}
+.bell.on svg{animation:none;color:#fff}
+@keyframes ring{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(16deg)}88%{transform:rotate(-14deg)}92%{transform:rotate(9deg)}96%{transform:rotate(-5deg)}}
+@media (prefers-reduced-motion: reduce){.bell svg{animation:none}}
+.belltip{position:fixed;left:16px;right:16px;bottom:16px;z-index:20;max-width:480px;margin:0 auto;background:#241D36;border:1px solid var(--line);color:var(--fg);padding:12px 14px;border-radius:14px;font-size:.86rem;line-height:1.4;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.bell[hidden],.belltip[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -221,6 +231,7 @@ header{background:rgba(24,19,36,.72);-webkit-backdrop-filter:blur(14px);backdrop
         <h1 class="logo" aria-label="Vitrine da Vic"><small>vitrine da</small><span class="sig">Vic</span><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#FFD447" d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg></h1>
         <p>Achadinhos da Shopee, Mercado Livre e Shein num lugar só</p>
       </div>
+      <button id="bell" class="bell" type="button" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><span>Receber ofertas</span></button>
     </div>
     <label class="search" for="q">
       <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -577,6 +588,32 @@ header{background:rgba(24,19,36,.72);-webkit-backdrop-filter:blur(14px);backdrop
   render();
 })();
 </script>
-<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
+<p id="belltip" class="belltip" role="status" hidden></p>
+<script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('OneSignalSDKWorker.js',{scope:'/'}).catch(function(){});});}</script>
+<script src="https://cdn.onesignal.com/sdks/web/v16/OneSignalSDK.page.js" defer></script>
+<script>
+(function(){
+  var bell=document.getElementById('bell'), tip=document.getElementById('belltip'), lb=bell.querySelector('span');
+  var ios=/iPhone|iPad|iPod/.test(navigator.userAgent), app=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+  function say(t){ tip.textContent=t; tip.hidden=false; clearTimeout(say.t); say.t=setTimeout(function(){ tip.hidden=true; },7000); }
+  if(ios && !app){ bell.hidden=false; bell.onclick=function(){ say('No iPhone, os avisos funcionam no app da Vic: toque em Compartilhar, depois em "Adicionar à Tela de Início". Abra o app e toque no sininho de novo.'); }; }
+  window.OneSignalDeferred=window.OneSignalDeferred||[];
+  OneSignalDeferred.push(async function(OneSignal){
+    await OneSignal.init({appId:'c98dec98-0dce-4db3-91f5-0679c10ca807', serviceWorkerPath:'OneSignalSDKWorker.js', serviceWorkerParam:{scope:'/'}, notifyButton:{enable:false}});
+    if(!OneSignal.Notifications.isPushSupported()) return;
+    function upd(){ var on=OneSignal.Notifications.permission && OneSignal.User.PushSubscription.optedIn; bell.hidden=false; bell.classList.toggle('on',!!on); lb.textContent=on?'Avisos ativos':'Receber ofertas'; }
+    upd();
+    OneSignal.Notifications.addEventListener('permissionChange',upd);
+    OneSignal.User.PushSubscription.addEventListener('change',upd);
+    bell.onclick=async function(){
+      if(bell.classList.contains('on')){ say('Você já recebe os avisos de ofertas novas da Vic.'); return; }
+      try{ await OneSignal.Notifications.requestPermission(); }catch(e){}
+      if(window.Notification && Notification.permission==='denied'){ say('As notificações estão bloqueadas neste navegador. Libere nas configurações do site e tente de novo.'); }
+      else if(OneSignal.Notifications.permission){ try{ await OneSignal.User.PushSubscription.optIn(); }catch(e){} say('Prontinho! Você vai receber as ofertas novas da Vic.'); }
+      upd();
+    };
+  });
+})();
+</script>
 </body>
 </html>
