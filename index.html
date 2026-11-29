@@ -225,7 +225,8 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
 {"id": "eletronicos-ar-prime-air-9000", "nome": "Ar-condicionado Split Prime Air 9.000 BTUs quente/frio 220V", "img": "img/ar-prime-air-9000.jpg", "preco": 1671.45, "precoAntigo": 2345.9, "obs": "no Pix", "cat": "eletronicos", "mkt": "mercadolivre", "link": "https://meli.la/2GRvvH7", "maisVendido": true, "data": "2026-11-28"},
 {"id": "beleza-cicaplast-b5-40ml", "nome": "Cicaplast Baume B5+ La Roche-Posay 40ml", "img": "img/cicaplast-b5-40ml.jpg", "preco": 66.4, "precoAntigo": 109.9, "obs": "no Pix", "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/2BBJ2Ya", "maisVendido": true, "data": "2026-11-28", "sub": ["cuidados"]},
 {"id": "cafeteira-italiana-carneiri", "nome": "Cafeteira italiana Carneiri inox 6 xícaras (indução)", "img": "https://http2.mlstatic.com/D_Q_NP_2X_881945-MLA113523297381_062026-V.webp", "preco": 52.99, "precoAntigo": 99.99, "cat": "casa", "sub": ["cozinha"], "presente": true, "mkt": "mercadolivre", "link": "https://meli.la/29BAX1w", "maisVendido": true, "data": "2026-11-29"},
-{"id": "casa-mop-electrolux", "nome": "Mop Electrolux original, limpeza fácil", "img": "https://http2.mlstatic.com/D_Q_NP_2X_796675-MLA122286816075_112026-V.webp", "preco": 116, "precoAntigo": 319.99, "cat": "casa", "sub": ["utensilios"], "mkt": "mercadolivre", "link": "https://meli.la/2DpqKL3", "maisVendido": true, "data": "2026-11-29"}
+{"id": "casa-mop-electrolux", "nome": "Mop Electrolux original, limpeza fácil", "img": "https://http2.mlstatic.com/D_Q_NP_2X_796675-MLA122286816075_112026-V.webp", "preco": 116, "precoAntigo": 319.99, "cat": "casa", "sub": ["utensilios"], "mkt": "mercadolivre", "link": "https://meli.la/2DpqKL3", "maisVendido": true, "data": "2026-11-29"},
+{"id": "beleza-secador-philco-psc3500", "nome": "Secador de cabelo Philco PSC3500 4 em 1, dobrável, motor BLDC", "img": "https://http2.mlstatic.com/D_Q_NP_2X_875331-MLA117081876247_092026-V.webp", "preco": 439, "precoAntigo": 799.9, "cat": "beleza", "cats": ["beleza", "eletronicos"], "sub": ["cuidados"], "comboVic": true, "mkt": "mercadolivre", "link": "https://meli.la/1fEec5X", "maisVendido": true, "data": "2026-11-29"}
 ]
 </script>
 
@@ -237,6 +238,7 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
   var DIAS_VALIDADE = 7; // depois disso o selo de desconto some e o cartão pede para conferir o preço
   function has(p,s){ return (p.sub||[]).indexOf(s) > -1; }
 
+  function inCat(p,c){ return p.cat===c || (Array.isArray(p.cats) && p.cats.indexOf(c)>=0); }
   var TABS = [
     {id:'ofertas', label:'Ofertas recentes', title:'Ofertas recentes', home:true, filter:function(){return true;}},
     {id:'presentes', label:'Presentes de Natal', cls:'natal', title:'Presentes de Natal', eyebrow:'Amigo secreto e Natal',
@@ -248,7 +250,7 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
         {id:'parceiro', label:'Para o(a) parceiro(a)', f:function(p){return p.parceiro;}}
       ]},
     {id:'mais-vendidos', label:'Mais vendidos', title:'Mais vendidos', filter:function(p){return p.maisVendido;}},
-    {id:'casa', label:'Casa', title:'Casa', filter:function(p){return p.cat==='casa';},
+    {id:'casa', label:'Casa', title:'Casa', filter:function(p){return inCat(p,'casa');},
       subs:[
         {id:'decoracao', label:'Decoração', f:function(p){return has(p,'decoracao');}},
         {id:'moveis', label:'Móveis', f:function(p){return has(p,'moveis');}},
@@ -256,13 +258,13 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
         {id:'utensilios', label:'Utensílios', f:function(p){return has(p,'utensilios');}},
         {id:'combo-vic', label:'Combo Vic', vic:true, f:function(p){return p.comboVic;}}
       ]},
-    {id:'beleza', label:'Beleza e cuidados', title:'Beleza e cuidados', filter:function(p){return p.cat==='beleza';},
+    {id:'beleza', label:'Beleza e cuidados', title:'Beleza e cuidados', filter:function(p){return inCat(p,'beleza');},
       subs:[
         {id:'cuidados', label:'Cuidados', f:function(p){return has(p,'cuidados');}},
         {id:'maquiagem', label:'Maquiagem', f:function(p){return has(p,'maquiagem');}},
         {id:'combo-vic', label:'Combo Vic', vic:true, f:function(p){return p.comboVic;}}
       ]},
-    {id:'moda', label:'Moda', title:'Moda', filter:function(p){return p.cat==='moda';},
+    {id:'moda', label:'Moda', title:'Moda', filter:function(p){return inCat(p,'moda');},
       subs:[
         {id:'para-elas', label:'Para elas', f:function(p){return has(p,'ela');}},
         {id:'para-eles', label:'Para eles', f:function(p){return has(p,'ele');}},
@@ -270,7 +272,7 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
         {id:'calcados', label:'Calçados', f:function(p){return has(p,'calcados');}},
         {id:'acessorios', label:'Acessórios', f:function(p){return has(p,'acessorios');}}
       ]},
-    {id:'eletronicos', label:'Eletrônicos', title:'Eletrônicos', filter:function(p){return p.cat==='eletronicos';}},
+    {id:'eletronicos', label:'Eletrônicos', title:'Eletrônicos', filter:function(p){return inCat(p,'eletronicos');}},
     {id:'pedidos', label:'Procura algo? Peça aqui', cls:'pedido', title:'Pedido personalizado', pedido:true}
   ];
   var MKT = {shopee:'Shopee', mercadolivre:'Mercado Livre', shein:'Shein'};
