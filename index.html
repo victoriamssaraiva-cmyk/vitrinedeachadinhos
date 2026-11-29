@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vitrine da Vic</title>
-<meta name="theme-color" content="#D62F6B">
+<meta name="theme-color" content="#1D1929">
 <meta name="description" content="Vitrine da Vic: os melhores achadinhos da Shopee, Mercado Livre e Shein num lugar só.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
@@ -27,11 +27,12 @@
   --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
   --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root{
+/* Site sempre escuro */
+:root{
   --bg:#13101D; --surface:#1D1929; --fg:#F2EFF8; --muted:#A39DB5; --line:#2E2940;
   --accent:#FF5C93; --accent-fg:#1A0710; --accent-soft:#3A1B29;
   --ink:#0C0A14; --ink-line:#2A2440; --xmas:#5FD3A0; --xmas-soft:#173327;
-  --shein:#F2F2F2; --shein-fg:#111111; --ph1:#3A2230; --ph2:#2A2540; color-scheme:dark}}
+  --shein:#F2F2F2; --shein-fg:#111111; --ph1:#3A2230; --ph2:#2A2540; color-scheme:dark}
 *{box-sizing:border-box}
 html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45}
@@ -63,15 +64,15 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 main{padding-block:16px 40px;display:flex;flex-direction:column;gap:18px}
 
 /* Banner */
-.banner{position:relative;background:linear-gradient(130deg,#4B1BA8 0%,#8E2BC7 48%,#E0337A 100%);color:#fff;border-radius:18px;overflow:hidden;isolation:isolate}
-.banner::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 80% at 85% 0%,rgba(255,212,71,.22),transparent 55%);z-index:-1}
+.banner{position:relative;background:#0C0A14;border:1px solid #2A2440;color:#fff;border-radius:18px;overflow:hidden;isolation:isolate}
+.banner::after{content:"";position:absolute;inset:0;background:radial-gradient(90% 70% at 100% 0%,rgba(139,92,246,.28),transparent 60%),radial-gradient(70% 60% at 0% 100%,rgba(255,77,141,.22),transparent 60%);z-index:-1}
 .bolts{position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.bolts i{position:absolute;top:-40px;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23FFD447' d='M13 2 4 14h6l-1 8 9-12h-6z'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.55;animation:fall linear infinite}
-@keyframes fall{0%{transform:translateY(-40px) rotate(-12deg);opacity:0}12%{opacity:.6}85%{opacity:.45}100%{transform:translateY(420px) rotate(12deg);opacity:0}}
+.bolts i{position:absolute;top:-40px;width:22px;height:22px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238B5CF6'/%3E%3Cstop offset='1' stop-color='%23FF4D8D'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23g)' d='M13 2 4 14h6l-1 8 9-12h-6z'/%3E%3C/svg%3E") center/contain no-repeat;opacity:.8;filter:drop-shadow(0 0 6px rgba(214,47,107,.55));animation:fall linear infinite}
+@keyframes fall{0%{transform:translateY(-40px) rotate(-12deg);opacity:0}12%{opacity:.9}85%{opacity:.7}100%{transform:translateY(420px) rotate(12deg);opacity:0}}
 @media (prefers-reduced-motion:reduce){.bolts i{animation:none;opacity:.3;top:auto}}
 .banner-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 0;gap:8px}
 .banner-head strong{display:inline-flex;align-items:center;gap:6px;font-family:var(--display);font-size:1.05rem;letter-spacing:.01em}
-.banner-head strong svg{color:var(--stamp);filter:drop-shadow(0 0 6px rgba(255,212,71,.7))}
+.banner-head strong svg{filter:drop-shadow(0 0 6px rgba(255,77,141,.7))}
 .banner-head span{font-size:.75rem;color:rgba(255,255,255,.8)}
 .slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
 .slides::-webkit-scrollbar{display:none}
@@ -330,9 +331,9 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
     if(!top.length) return;
     var box=el('section','banner'); box.setAttribute('aria-label','Maiores descontos');
     var bz=el('div','bolts'); bz.setAttribute('aria-hidden','true');
-    for(var b=0;b<14;b++){ var bi=el('i'); var sz=14+Math.round(Math.random()*16); bi.style.left=Math.round(Math.random()*96)+'%'; bi.style.width=bi.style.height=sz+'px'; bi.style.animationDuration=(4+Math.random()*5).toFixed(1)+'s'; bi.style.animationDelay=(-Math.random()*8).toFixed(1)+'s'; if(matchMedia('(prefers-reduced-motion: reduce)').matches) bi.style.top=Math.round(Math.random()*85)+'%'; bz.appendChild(bi); }
+    for(var b=0;b<18;b++){ var bi=el('i'); var sz=16+Math.round(Math.random()*20); bi.style.left=Math.round(Math.random()*96)+'%'; bi.style.width=bi.style.height=sz+'px'; bi.style.animationDuration=(4+Math.random()*5).toFixed(1)+'s'; bi.style.animationDelay=(-Math.random()*8).toFixed(1)+'s'; if(matchMedia('(prefers-reduced-motion: reduce)').matches) bi.style.top=Math.round(Math.random()*85)+'%'; bz.appendChild(bi); }
     box.appendChild(bz);
-    var hd=el('div','banner-head'); var ttl=el('strong'); ttl.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>'; ttl.appendChild(document.createTextNode('Ofertas relâmpago')); hd.appendChild(ttl); hd.appendChild(el('span',null,'Os maiores descontos de hoje'));
+    var hd=el('div','banner-head'); var ttl=el('strong'); ttl.innerHTML='<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><defs><linearGradient id="bg1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8B5CF6"/><stop offset="1" stop-color="#FF4D8D"/></linearGradient></defs><path fill="url(#bg1)" d="M13 2 4 14h6l-1 8 9-12h-6z"/></svg>'; ttl.appendChild(document.createTextNode('Ofertas relâmpago')); hd.appendChild(ttl); hd.appendChild(el('span',null,'Os maiores descontos de hoje'));
     box.appendChild(hd);
     var track=el('div','slides');
     top.forEach(function(p){
