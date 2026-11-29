@@ -11,84 +11,130 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Vitrine da Vic">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-
-<meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
-/* Layout: sticky brand bar + scrollable tab strip, then a 2-col (phone) to 4-col product grid; each card reads like a price tag. */
+/* Layout: sticky brand bar + tab strip; home opens with a discount carousel and a trust strip; each section has sub-filter chips over a 2-col (phone) to 4-col price-tag grid. */
 :root{
+  color-scheme:light;
+  padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
   --bg:#F6F5F9; --surface:#FFFFFF; --fg:#1C1631; --muted:#6B6580; --line:#E4E1EC;
-  --accent:#D62F6B; --accent-fg:#FFFFFF; --stamp:#FFD447; --stamp-fg:#2A1F00;
+  --accent:#D62F6B; --accent-fg:#FFFFFF; --accent-soft:#FBE3EC; --stamp:#FFD447; --stamp-fg:#2A1F00;
+  --ink:#1C1631; --ink-fg:#FFFFFF; --ink-muted:#B9B3CC; --ink-line:#352D52;
+  --xmas:#1F6B4A; --xmas-soft:#E2F2EA;
   --shopee:#EE4D2D; --ml:#FFE600; --ml-fg:#2D3277; --shein:#111111; --shein-fg:#FFFFFF;
   --ph1:#F3DCE6; --ph2:#E6E1F5;
-  --display:"Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
-  --body:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+@media (prefers-color-scheme: dark){:root{
   --bg:#13101D; --surface:#1D1929; --fg:#F2EFF8; --muted:#A39DB5; --line:#2E2940;
-  --accent:#FF5C93; --accent-fg:#1A0710; --stamp:#FFD447; --stamp-fg:#2A1F00;
+  --accent:#FF5C93; --accent-fg:#1A0710; --accent-soft:#3A1B29;
+  --ink:#0C0A14; --ink-line:#2A2440; --xmas:#5FD3A0; --xmas-soft:#173327;
   --shein:#F2F2F2; --shein-fg:#111111; --ph1:#3A2230; --ph2:#2A2540; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#13101D; --surface:#1D1929; --fg:#F2EFF8; --muted:#A39DB5; --line:#2E2940;
-  --accent:#FF5C93; --accent-fg:#1A0710; --stamp:#FFD447; --stamp-fg:#2A1F00;
-  --shein:#F2F2F2; --shein-fg:#111111; --ph1:#3A2230; --ph2:#2A2540; color-scheme:dark}
-
 *{box-sizing:border-box}
+html,body{margin:0}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.45}
+img{max-width:100%}
+[hidden]{display:none!important}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--surface)}
 .wrap{max-width:1100px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
 header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--surface);border-bottom:1px solid var(--line)}
-.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:14px 10px}
-.brand h1{font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.02em;margin:0;text-wrap:balance}
+.brand{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px 8px}
+.brand h1{font-family:var(--display);font-weight:800;font-size:1.45rem;letter-spacing:-.02em;margin:0}
 .brand h1 span{color:var(--accent)}
-.brand p{margin:2px 0 0;color:var(--muted);font-size:.82rem}
+.brand p{margin:2px 0 0;color:var(--muted);font-size:.8rem}
 .search{display:flex;align-items:center;gap:8px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;margin-bottom:10px}
 .search input{border:0;background:transparent;color:var(--fg);font:inherit;width:100%;outline:none}
 .search:focus-within{border-color:var(--accent)}
 nav{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:10px}
 nav::-webkit-scrollbar{display:none}
-nav a{flex:0 0 auto;text-decoration:none;color:var(--fg);font-weight:600;font-size:.88rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
+nav a{flex:0 0 auto;text-decoration:none;color:var(--fg);font-weight:600;font-size:.86rem;padding:8px 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);white-space:nowrap}
 nav a[aria-current="page"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+nav a.natal{border-color:var(--xmas);color:var(--xmas)}
+nav a.natal[aria-current="page"]{background:var(--xmas);color:var(--surface)}
 nav a.pedido{border-color:var(--accent);color:var(--accent)}
 nav a.pedido[aria-current="page"]{background:var(--accent);color:var(--accent-fg)}
-nav a:focus-visible,.btn:focus-visible,.card:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 
-main{padding-block:18px 48px}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap}
+main{padding-block:16px 40px;display:flex;flex-direction:column;gap:18px}
+
+/* Banner */
+.banner{position:relative;background:var(--ink);color:var(--ink-fg);border-radius:18px;overflow:hidden}
+.banner-head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px 0;gap:8px}
+.banner-head strong{font-family:var(--display);font-size:1rem;letter-spacing:.01em}
+.banner-head span{font-size:.75rem;color:var(--ink-muted)}
+.slides{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;scroll-behavior:smooth}
+.slides::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;display:grid;grid-template-columns:42% 1fr;gap:14px;align-items:center;padding:12px 16px 16px;text-decoration:none;color:inherit;min-width:0}
+.slide .sp{aspect-ratio:1/1;max-width:100%;border-radius:14px;overflow:hidden;background:#fff;position:relative}
+.slide .sp img{width:100%;height:100%;object-fit:cover;display:block}
+.slide .st{min-width:0;display:flex;flex-direction:column;gap:6px}
+.slide .off{align-self:flex-start;background:var(--stamp);color:var(--stamp-fg);font-family:var(--display);font-weight:800;font-size:1.5rem;line-height:1;padding:6px 10px;border-radius:8px;transform:rotate(-3deg)}
+.slide .nm{font-size:.92rem;font-weight:600;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.slide .pr{font-variant-numeric:tabular-nums}
+.slide .pr s{color:var(--ink-muted);font-size:.8rem;display:block}
+.slide .pr b{font-family:var(--display);font-size:1.35rem}
+.slide .cta{align-self:flex-start;background:var(--accent);color:var(--accent-fg);font-weight:700;font-size:.82rem;padding:8px 14px;border-radius:10px}
+@media (min-width:700px){.slide{grid-template-columns:260px 1fr;gap:28px;padding:16px 24px 22px}.slide .nm{font-size:1.15rem}.slide .off{font-size:2rem}}
+.dots{display:flex;gap:6px;justify-content:center;padding-bottom:12px}
+.dots button{width:8px;height:8px;border-radius:99px;border:0;padding:0;background:var(--ink-line);cursor:pointer}
+.dots button[aria-current="true"]{background:var(--accent);width:20px}
+
+/* Trust strip */
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--ink);color:var(--ink-fg);border-radius:16px;overflow:hidden}
+@media (min-width:860px){.trust{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.trust div{display:grid;grid-template-columns:36px 1fr;gap:10px;padding:14px;border-top:1px solid var(--ink-line);min-width:0}
+.trust div:nth-child(-n+2){border-top:0}
+.trust div:nth-child(odd){border-right:1px solid var(--ink-line)}
+@media (min-width:860px){.trust div{border-top:0!important;border-right:1px solid var(--ink-line)}.trust div:last-child{border-right:0}}
+.trust i{width:36px;height:36px;border-radius:50%;background:#ffffff12;display:grid;place-items:center;color:var(--stamp)}
+.trust b{display:block;font-size:.86rem}
+.trust small{color:var(--ink-muted);font-size:.76rem;line-height:1.35;display:block}
+@media (max-width:519px){.trust small{display:none}.trust div{align-items:center;padding:12px}}
+
+.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .sec-head h2{font-family:var(--display);font-weight:800;font-size:1.35rem;margin:0;letter-spacing:-.01em}
 .sec-head small{color:var(--muted)}
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
-.filters button{font:inherit;font-size:.8rem;font-weight:600;padding:5px 12px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
+.eyebrow{font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--xmas)}
+.intro{margin:4px 0 0;color:var(--muted);font-size:.88rem;max-width:62ch}
+.subs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:-6px}
+.subs::-webkit-scrollbar{display:none}
+.subs a{flex:0 0 auto;text-decoration:none;font-size:.84rem;font-weight:600;padding:7px 13px;border-radius:10px;background:var(--surface);border:1px solid var(--line);color:var(--fg);white-space:nowrap}
+.subs a[aria-current="true"]{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+.subs a.vic{border-style:dashed}
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin-top:-8px}
+.filters button{font:inherit;font-size:.76rem;font-weight:600;padding:4px 11px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--muted);cursor:pointer}
 .filters button[aria-pressed="true"]{color:var(--fg);border-color:var(--fg)}
 
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 @media (min-width:640px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (min-width:900px){.grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}}
-.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s ease, box-shadow .15s ease;min-width:0}
+.card{display:flex;flex-direction:column;background:var(--surface);border:1px solid var(--line);border-radius:14px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .15s ease,box-shadow .15s ease;min-width:0}
 .card:hover{transform:translateY(-2px);box-shadow:0 8px 22px -12px rgba(28,22,49,.35)}
 .pic{position:relative;aspect-ratio:1/1;max-width:100%;background:linear-gradient(135deg,var(--ph1),var(--ph2));display:grid;place-items:center}
-.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.pic img{width:100%;height:100%;object-fit:cover;display:block;background:#fff}
 .pic .ini{font-family:var(--display);font-weight:800;font-size:2.4rem;color:var(--muted);opacity:.6}
 .stamp{position:absolute;top:8px;left:8px;background:var(--stamp);color:var(--stamp-fg);font-family:var(--display);font-weight:800;font-size:.9rem;padding:3px 8px;border-radius:6px;transform:rotate(-4deg);box-shadow:0 2px 0 rgba(0,0,0,.15)}
-.hot{position:absolute;top:8px;right:8px;background:var(--accent);color:var(--accent-fg);font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:5px}
-.ex{position:absolute;bottom:8px;right:8px;background:var(--fg);color:var(--bg);font-size:.62rem;font-weight:700;letter-spacing:.08em;padding:2px 6px;border-radius:4px}
+.hot{position:absolute;top:8px;right:8px;background:var(--accent);color:var(--accent-fg);font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:3px 7px;border-radius:5px}
+.vicpick{position:absolute;bottom:8px;left:8px;background:var(--fg);color:var(--bg);font-size:.64rem;font-weight:700;padding:3px 7px;border-radius:5px}
 .info{display:flex;flex-direction:column;gap:6px;padding:10px 12px 12px;flex:1}
-.mkt{align-self:flex-start;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
+.mkt{align-self:flex-start;font-size:.64rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 7px;border-radius:4px}
 .mkt.shopee{background:var(--shopee);color:#fff}
 .mkt.mercadolivre{background:var(--ml);color:var(--ml-fg)}
 .mkt.shein{background:var(--shein);color:var(--shein-fg)}
-.name{font-size:.88rem;font-weight:500;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.name{font-size:.86rem;font-weight:500;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
 .prices{margin-top:auto;display:flex;flex-direction:column;font-variant-numeric:tabular-nums}
 .old{color:var(--muted);text-decoration:line-through;font-size:.78rem}
-.now{font-family:var(--display);font-weight:800;font-size:1.2rem;letter-spacing:-.01em}
+.now{font-family:var(--display);font-weight:800;font-size:1.15rem;letter-spacing:-.01em}
+.now small{font-family:var(--body);font-weight:600;font-size:.72rem;color:var(--muted)}
 .save{font-size:.74rem;font-weight:600;color:var(--accent)}
 .seen{font-size:.7rem;color:var(--muted);margin-top:2px}
 .go{margin-top:4px;text-align:center;background:var(--fg);color:var(--bg);font-weight:600;font-size:.82rem;padding:8px;border-radius:9px}
 
-.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:36px 20px;text-align:center;color:var(--muted)}
+.empty{background:var(--surface);border:1px dashed var(--line);border-radius:14px;padding:32px 20px;text-align:center;color:var(--muted)}
 .empty strong{display:block;color:var(--fg);font-family:var(--display);font-size:1.1rem;margin-bottom:4px}
+.empty a{color:var(--accent)}
 
 .form{max-width:560px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:20px;display:flex;flex-direction:column;gap:14px}
 .form p.lead{margin:0;color:var(--muted)}
@@ -96,7 +142,6 @@ main{padding-block:18px 48px}
 .field label{font-weight:600;font-size:.85rem}
 .field input,.field textarea,.field select{font:inherit;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 12px;width:100%}
 .field textarea{min-height:96px;resize:vertical}
-.field input:focus,.field textarea:focus,.field select:focus{outline:2px solid var(--accent);outline-offset:1px}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 @media (max-width:420px){.row{grid-template-columns:1fr}}
 .btns{display:flex;flex-direction:column;gap:8px}
@@ -106,18 +151,16 @@ main{padding-block:18px 48px}
 .note{font-size:.8rem;color:var(--muted);margin:0}
 .toast{font-size:.85rem;color:var(--accent);font-weight:600;min-height:1.2em;margin:0}
 footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
-@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}}
+@media (prefers-reduced-motion:reduce){.card{transition:none}.card:hover{transform:none}.slides{scroll-behavior:auto}}
 </style>
 </head>
 <body>
-
-
 <header>
   <div class="wrap">
     <div class="brand">
       <div>
-        <h1 id="brandName">Vitrine da <span>Vic</span></h1>
-        <p>Shopee, Mercado Livre e Shein num lugar só</p>
+        <h1>Vitrine da <span>Vic</span></h1>
+        <p>Achadinhos da Shopee, Mercado Livre e Shein num lugar só</p>
       </div>
     </div>
     <label class="search" for="q">
@@ -140,26 +183,30 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
 }
 </script>
 
-<!-- PRODUTOS: um por linha. cat: casa | beleza | ela | ele | eletronicos. mkt: shopee | mercadolivre | shein -->
+<!-- PRODUTOS: um por linha.
+  cat: casa | beleza | moda | eletronicos
+  sub (lista): casa -> decoracao, moveis, cozinha, utensilios | beleza -> cuidados, maquiagem | moda -> ela, ele, roupas, calcados, acessorios
+  presente: true (entra em Presentes) | parceiro: true (Presentes para o parceiro) | comboVic: true (recomendação pessoal)
+  mkt: shopee | mercadolivre | shein -->
 <script id="produtos" type="application/json">
 [
-{"id": "casa-cesto-bambu", "nome": "Cesto de roupa em bambu com tampa e alças", "img": "img/cesto-bambu.jpg", "preco": 63.99, "precoAntigo": 99.99, "cat": "casa", "mkt": "shopee", "link": "https://s.shopee.com.br/3B9LNIplSO", "maisVendido": false, "data": "2026-11-28"},
-{"id": "casa-jantar-ryo-maresia", "nome": "Jogo de jantar 10 peças Oxford Ryo Maresia", "img": "https://http2.mlstatic.com/D_Q_NP_2X_956800-MLA105087248712_012026-V.webp", "preco": 159.9, "precoAntigo": 329.89, "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/2CkbVox", "maisVendido": true, "data": "2026-11-28"},
-{"id": "casa-espelho-oval-berlim", "nome": "Espelho oval Berlim 100x40cm lapidado", "img": "https://http2.mlstatic.com/D_Q_NP_2X_677682-MLB116310773980_092026-V.webp", "preco": 86.9, "precoAntigo": 199.8, "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/1aC65fE", "maisVendido": true, "data": "2026-11-28"},
-{"id": "casa-potes-vidro-bambu", "nome": "Kit 6 potes de vidro herméticos 450ml com tampa de bambu", "img": "https://http2.mlstatic.com/D_Q_NP_2X_879525-MLA112463905950_062026-V.webp", "preco": 56.9, "precoAntigo": 78.9, "obs": "no Pix", "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/18ME55o", "maisVendido": true, "data": "2026-11-28"},
-{"id": "beleza-kit-pinceis-13", "nome": "Kit 13 pincéis de maquiagem marrom (sombra e blush)", "img": "https://http2.mlstatic.com/D_Q_NP_2X_672781-MLA92082962837_092025-V.webp", "preco": 19.0, "precoAntigo": null, "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/16ywbod", "maisVendido": true, "data": "2026-11-28"},
-{"id": "beleza-floratta-flores-secretas", "nome": "Perfume Floratta Flores Secretas 75ml O Boticário", "img": "https://http2.mlstatic.com/D_Q_NP_2X_889465-MLA99767551238_122025-V.webp", "preco": 86.9, "precoAntigo": 174.9, "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/17sH1hq", "maisVendido": true, "data": "2026-11-28"},
-{"id": "beleza-kit-principia-skincare", "nome": "Kit Principia skincare pele sensível com protetor solar FPS 60", "img": "https://http2.mlstatic.com/D_Q_NP_2X_761257-MLA108807654621_032026-V.webp", "preco": 78.99, "precoAntigo": 137.0, "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/1G1yikF", "maisVendido": true, "data": "2026-11-28"},
-{"id": "beleza-cerave-locao-473", "nome": "Loção hidratante corporal CeraVe 473ml (3 ceramidas)", "img": "https://http2.mlstatic.com/D_Q_NP_2X_930930-MLA118355221530_102026-V.webp", "preco": 87.66, "precoAntigo": 143.9, "obs": "no Pix", "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/2KT36vd", "maisVendido": true, "data": "2026-11-28"},
-{"id": "ela-cropped-franzida-aiirz", "nome": "Camiseta cropped franzida com manga flutuante", "img": "https://img.ltwebstatic.com/v4/j/sxfs/2026/06/01/22/17802791809d31370f0c5233be32a60b2707d5f411_thumbnail_405x552.jpg", "preco": 53.7, "precoAntigo": 63.18, "cat": "ela", "mkt": "shein", "link": "https://onelink.shein.com/62/69jekgwllhgh?ismg_ol=6s6Jl5zm01q_01_KOC-C", "maisVendido": false, "data": "2026-11-28"},
-{"id": "casa-garrafa-termica-nordica", "nome": "Garrafa térmica nórdica 1L com cabo de madeira, creme", "img": "https://http2.mlstatic.com/D_Q_NP_2X_754775-MLB116562582358_092026-V.webp", "preco": 54.99, "precoAntigo": null, "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/1adaxvY", "maisVendido": true, "data": "2026-11-28"},
+{"id": "casa-cesto-bambu", "nome": "Cesto de roupa em bambu com tampa e alças", "img": "img/cesto-bambu.jpg", "preco": 63.99, "precoAntigo": 99.99, "cat": "casa", "mkt": "shopee", "link": "https://s.shopee.com.br/3B9LNIplSO", "maisVendido": false, "data": "2026-11-28", "sub": ["decoracao"]},
+{"id": "casa-jantar-ryo-maresia", "nome": "Jogo de jantar 10 peças Oxford Ryo Maresia", "img": "https://http2.mlstatic.com/D_Q_NP_2X_956800-MLA105087248712_012026-V.webp", "preco": 159.9, "precoAntigo": 329.89, "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/2CkbVox", "maisVendido": true, "data": "2026-11-28", "sub": ["cozinha"]},
+{"id": "casa-espelho-oval-berlim", "nome": "Espelho oval Berlim 100x40cm lapidado", "img": "https://http2.mlstatic.com/D_Q_NP_2X_677682-MLB116310773980_092026-V.webp", "preco": 86.9, "precoAntigo": 199.8, "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/1aC65fE", "maisVendido": true, "data": "2026-11-28", "sub": ["decoracao"]},
+{"id": "casa-potes-vidro-bambu", "nome": "Kit 6 potes de vidro herméticos 450ml com tampa de bambu", "img": "https://http2.mlstatic.com/D_Q_NP_2X_879525-MLA112463905950_062026-V.webp", "preco": 56.9, "precoAntigo": 78.9, "obs": "no Pix", "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/18ME55o", "maisVendido": true, "data": "2026-11-28", "sub": ["utensilios", "cozinha"]},
+{"id": "beleza-kit-pinceis-13", "nome": "Kit 13 pincéis de maquiagem marrom (sombra e blush)", "img": "https://http2.mlstatic.com/D_Q_NP_2X_672781-MLA92082962837_092025-V.webp", "preco": 19.0, "precoAntigo": null, "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/16ywbod", "maisVendido": true, "data": "2026-11-28", "sub": ["maquiagem"], "presente": true},
+{"id": "beleza-floratta-flores-secretas", "nome": "Perfume Floratta Flores Secretas 75ml O Boticário", "img": "https://http2.mlstatic.com/D_Q_NP_2X_889465-MLA99767551238_122025-V.webp", "preco": 86.9, "precoAntigo": 174.9, "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/17sH1hq", "maisVendido": true, "data": "2026-11-28", "sub": ["cuidados"], "presente": true},
+{"id": "beleza-kit-principia-skincare", "nome": "Kit Principia skincare pele sensível com protetor solar FPS 60", "img": "https://http2.mlstatic.com/D_Q_NP_2X_761257-MLA108807654621_032026-V.webp", "preco": 78.99, "precoAntigo": 137.0, "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/1G1yikF", "maisVendido": true, "data": "2026-11-28", "sub": ["cuidados"], "presente": true},
+{"id": "beleza-cerave-locao-473", "nome": "Loção hidratante corporal CeraVe 473ml (3 ceramidas)", "img": "https://http2.mlstatic.com/D_Q_NP_2X_930930-MLA118355221530_102026-V.webp", "preco": 87.66, "precoAntigo": 143.9, "obs": "no Pix", "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/2KT36vd", "maisVendido": true, "data": "2026-11-28", "sub": ["cuidados"]},
+{"id": "ela-cropped-franzida-aiirz", "nome": "Camiseta cropped franzida com manga flutuante", "img": "https://img.ltwebstatic.com/v4/j/sxfs/2026/06/01/22/17802791809d31370f0c5233be32a60b2707d5f411_thumbnail_405x552.jpg", "preco": 53.7, "precoAntigo": 63.18, "cat": "moda", "mkt": "shein", "link": "https://onelink.shein.com/62/69jekgwllhgh?ismg_ol=6s6Jl5zm01q_01_KOC-C", "maisVendido": false, "data": "2026-11-28", "sub": ["ela", "roupas"]},
+{"id": "casa-garrafa-termica-nordica", "nome": "Garrafa térmica nórdica 1L com cabo de madeira, creme", "img": "https://http2.mlstatic.com/D_Q_NP_2X_754775-MLB116562582358_092026-V.webp", "preco": 54.99, "precoAntigo": null, "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/1adaxvY", "maisVendido": true, "data": "2026-11-28", "sub": ["cozinha"], "presente": true},
 {"id": "eletronicos-tv-lg-qned70-50", "nome": "Smart TV 4K 50\" LG QNED Mini LED AI QNED70 2026", "img": "img/tv-lg-qned-50.jpg", "preco": 2699.0, "precoAntigo": 3099.0, "cat": "eletronicos", "mkt": "mercadolivre", "link": "https://meli.la/1jFurKP", "maisVendido": true, "data": "2026-11-28"},
-{"id": "casa-faqueiro-tramontina-buzios-24", "nome": "Faqueiro Tramontina Búzios inox 24 peças", "img": "img/faqueiro-tramontina-buzios.jpg", "preco": 62.77, "precoAntigo": 108.99, "obs": "no Pix", "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/2i6j5fH", "maisVendido": true, "data": "2026-11-28"},
-{"id": "casa-tacas-diamond-6", "nome": "Jogo 6 taças de vidro Diamond 340ml", "img": "img/tacas-diamond-6.jpg", "preco": 30.3, "precoAntigo": 44.9, "obs": "no Pix", "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/1TjjFP4", "maisVendido": true, "data": "2026-11-28"},
-{"id": "beleza-tonico-creamy-salicilico", "nome": "Tônico facial Creamy ácido salicílico 2% 90ml (pele oleosa)", "img": "img/tonico-creamy-salicilico.jpg", "preco": 70.41, "precoAntigo": 128.63, "obs": "no Pix com cupom", "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/2Lds6om", "maisVendido": true, "data": "2026-11-28"},
-{"id": "beleza-kit-siage-nutri-rose", "nome": "Kit Eudora Siàge Nutri Rosé: shampoo, condicionador e leave-in", "img": "img/kit-siage-nutri-rose.jpg", "preco": 69.9, "precoAntigo": 92.29, "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/2jtbHb7", "maisVendido": true, "data": "2026-11-28"},
+{"id": "casa-faqueiro-tramontina-buzios-24", "nome": "Faqueiro Tramontina Búzios inox 24 peças", "img": "img/faqueiro-tramontina-buzios.jpg", "preco": 62.77, "precoAntigo": 108.99, "obs": "no Pix", "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/2i6j5fH", "maisVendido": true, "data": "2026-11-28", "sub": ["utensilios", "cozinha"], "presente": true},
+{"id": "casa-tacas-diamond-6", "nome": "Jogo 6 taças de vidro Diamond 340ml", "img": "img/tacas-diamond-6.jpg", "preco": 30.3, "precoAntigo": 44.9, "obs": "no Pix", "cat": "casa", "mkt": "mercadolivre", "link": "https://meli.la/1TjjFP4", "maisVendido": true, "data": "2026-11-28", "sub": ["cozinha"], "presente": true},
+{"id": "beleza-tonico-creamy-salicilico", "nome": "Tônico facial Creamy ácido salicílico 2% 90ml (pele oleosa)", "img": "img/tonico-creamy-salicilico.jpg", "preco": 70.41, "precoAntigo": 128.63, "obs": "no Pix com cupom", "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/2Lds6om", "maisVendido": true, "data": "2026-11-28", "sub": ["cuidados"]},
+{"id": "beleza-kit-siage-nutri-rose", "nome": "Kit Eudora Siàge Nutri Rosé: shampoo, condicionador e leave-in", "img": "img/kit-siage-nutri-rose.jpg", "preco": 69.9, "precoAntigo": 92.29, "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/2jtbHb7", "maisVendido": true, "data": "2026-11-28", "sub": ["cuidados"], "presente": true},
 {"id": "eletronicos-ar-prime-air-9000", "nome": "Ar-condicionado Split Prime Air 9.000 BTUs quente/frio 220V", "img": "img/ar-prime-air-9000.jpg", "preco": 1671.45, "precoAntigo": 2345.9, "obs": "no Pix", "cat": "eletronicos", "mkt": "mercadolivre", "link": "https://meli.la/2GRvvH7", "maisVendido": true, "data": "2026-11-28"},
-{"id": "beleza-cicaplast-b5-40ml", "nome": "Cicaplast Baume B5+ La Roche-Posay 40ml", "img": "img/cicaplast-b5-40ml.jpg", "preco": 66.4, "precoAntigo": 109.9, "obs": "no Pix", "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/2BBJ2Ya", "maisVendido": true, "data": "2026-11-28"}
+{"id": "beleza-cicaplast-b5-40ml", "nome": "Cicaplast Baume B5+ La Roche-Posay 40ml", "img": "img/cicaplast-b5-40ml.jpg", "preco": 66.4, "precoAntigo": 109.9, "obs": "no Pix", "cat": "beleza", "mkt": "mercadolivre", "link": "https://meli.la/2BBJ2Ya", "maisVendido": true, "data": "2026-11-28", "sub": ["cuidados"]}
 ]
 </script>
 
@@ -168,77 +215,179 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
   var CFG = {}, ITEMS = [];
   try { CFG = JSON.parse(document.getElementById('config').textContent); } catch(e){}
   try { ITEMS = JSON.parse(document.getElementById('produtos').textContent); } catch(e){}
+  var DIAS_VALIDADE = 7; // depois disso o selo de desconto some e o cartão pede para conferir o preço
+  function has(p,s){ return (p.sub||[]).indexOf(s) > -1; }
 
   var TABS = [
-    {id:'ofertas', label:'Ofertas recentes', title:'Ofertas recentes', filter:function(){return true;}},
+    {id:'ofertas', label:'Ofertas recentes', title:'Ofertas recentes', home:true, filter:function(){return true;}},
+    {id:'presentes', label:'Presentes de Natal', cls:'natal', title:'Presentes de Natal', eyebrow:'Amigo secreto e Natal',
+      intro:'Ideias de presente que eu daria (ou adoraria ganhar), separadas por valor.',
+      filter:function(p){return p.presente||p.parceiro;},
+      subs:[
+        {id:'ate-50', label:'Até R$ 50', f:function(p){return Number(p.preco)<=50;}},
+        {id:'ate-100', label:'Até R$ 100', f:function(p){return Number(p.preco)<=100;}},
+        {id:'parceiro', label:'Para o(a) parceiro(a)', f:function(p){return p.parceiro;}}
+      ]},
     {id:'mais-vendidos', label:'Mais vendidos', title:'Mais vendidos', filter:function(p){return p.maisVendido;}},
-    {id:'casa', label:'Casa e decoração', title:'Casa e decoração', filter:function(p){return p.cat==='casa';}},
-    {id:'beleza', label:'Beleza e cuidados', title:'Beleza e cuidados', filter:function(p){return p.cat==='beleza';}},
-    {id:'look-ela', label:'Look ela', title:'Look ela', filter:function(p){return p.cat==='ela';}},
-    {id:'look-ele', label:'Look ele', title:'Look ele', filter:function(p){return p.cat==='ele';}},
+    {id:'casa', label:'Casa', title:'Casa', filter:function(p){return p.cat==='casa';},
+      subs:[
+        {id:'decoracao', label:'Decoração', f:function(p){return has(p,'decoracao');}},
+        {id:'moveis', label:'Móveis', f:function(p){return has(p,'moveis');}},
+        {id:'cozinha', label:'Cozinha', f:function(p){return has(p,'cozinha');}},
+        {id:'utensilios', label:'Utensílios', f:function(p){return has(p,'utensilios');}},
+        {id:'combo-vic', label:'Combo Vic', vic:true, f:function(p){return p.comboVic;}}
+      ]},
+    {id:'beleza', label:'Beleza e cuidados', title:'Beleza e cuidados', filter:function(p){return p.cat==='beleza';},
+      subs:[
+        {id:'cuidados', label:'Cuidados', f:function(p){return has(p,'cuidados');}},
+        {id:'maquiagem', label:'Maquiagem', f:function(p){return has(p,'maquiagem');}},
+        {id:'combo-vic', label:'Combo Vic', vic:true, f:function(p){return p.comboVic;}}
+      ]},
+    {id:'moda', label:'Moda', title:'Moda', filter:function(p){return p.cat==='moda';},
+      subs:[
+        {id:'para-elas', label:'Para elas', f:function(p){return has(p,'ela');}},
+        {id:'para-eles', label:'Para eles', f:function(p){return has(p,'ele');}},
+        {id:'roupas', label:'Roupas', f:function(p){return has(p,'roupas');}},
+        {id:'calcados', label:'Calçados', f:function(p){return has(p,'calcados');}},
+        {id:'acessorios', label:'Acessórios', f:function(p){return has(p,'acessorios');}}
+      ]},
     {id:'eletronicos', label:'Eletrônicos', title:'Eletrônicos', filter:function(p){return p.cat==='eletronicos';}},
-    {id:'pedidos', label:'Procura algo? Peça aqui', title:'Pedido personalizado', pedido:true}
+    {id:'pedidos', label:'Procura algo? Peça aqui', cls:'pedido', title:'Pedido personalizado', pedido:true}
   ];
-  var DIAS_VALIDADE = 7; // depois disso o selo de desconto some e o cartão pede para conferir o preço
   var MKT = {shopee:'Shopee', mercadolivre:'Mercado Livre', shein:'Shein'};
   var state = {mkt:'todos', q:''};
   var brl = new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL'});
+  var timer = null;
 
   function el(tag, cls, text){ var e=document.createElement(tag); if(cls) e.className=cls; if(text!=null) e.textContent=text; return e; }
   function safeUrl(u){ return (typeof u==='string' && /^https:\/\//.test(u)) ? u : null; }
   function safeImg(u){ return (typeof u==='string' && (/^data:image\//.test(u) || /^https:\/\//.test(u) || /^img\//.test(u))) ? u : null; }
   function norm(s){ return String(s||'').toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,''); }
-  function current(){ var h=location.hash.replace('#',''); return TABS.find(function(t){return t.id===h;}) || TABS[0]; }
+  function route(){
+    var h=location.hash.replace('#','');
+    for(var i=0;i<TABS.length;i++){ var t=TABS[i];
+      if(h===t.id) return {tab:t, sub:null};
+      if(t.subs) for(var j=0;j<t.subs.length;j++){ if(h===t.id+'-'+t.subs[j].id) return {tab:t, sub:t.subs[j]}; }
+    }
+    return {tab:TABS[0], sub:null};
+  }
+  function deal(p){
+    var old=Number(p.precoAntigo), now=Number(p.preco);
+    var dias = p.data ? Math.floor((Date.now()-new Date(p.data+'T12:00:00').getTime())/864e5) : 0;
+    var velho = dias > DIAS_VALIDADE;
+    var on = !velho && old>0 && now>0 && old>now;
+    return {old:old, now:now, velho:velho, on:on, pct: on ? Math.round((1-now/old)*100) : 0};
+  }
+  function img(p){ var u=safeImg(p.img); if(!u) return null; var i=el('img'); i.referrerPolicy='no-referrer'; i.alt=p.nome||''; i.loading='lazy'; i.src=u; return i; }
+  function priceText(n,p){ return brl.format(n); }
 
-  function renderTabs(){
+  function renderTabs(cur){
     var nav=document.getElementById('tabs'); nav.textContent='';
-    var cur=current();
     TABS.forEach(function(t){
-      var a=el('a', t.pedido?'pedido':'', t.label); a.href='#'+t.id;
+      var a=el('a', t.cls||'', t.label); a.href='#'+t.id;
       if(t===cur) a.setAttribute('aria-current','page');
       nav.appendChild(a);
     });
   }
 
   function card(p){
-    var url=safeUrl(p.link);
+    var url=safeUrl(p.link), d=deal(p);
     var a=el(url?'a':'div','card');
     if(url){ a.href=url; a.target='_blank'; a.rel='noopener sponsored'; }
-    var pic=el('div','pic');
-    var img=safeImg(p.img);
-    if(img){ var i=el('img'); i.referrerPolicy='no-referrer'; i.loading='lazy'; i.alt=p.nome||''; i.src=img; pic.appendChild(i); }
-    else pic.appendChild(el('span','ini',(p.nome||'?').trim().charAt(0).toUpperCase()));
-    var old=Number(p.precoAntigo), now=Number(p.preco);
-    var dias = p.data ? Math.floor((Date.now()-new Date(p.data+'T12:00:00').getTime())/864e5) : 0;
-    var velho = dias > DIAS_VALIDADE;
-    var hasOff = !velho && old>0 && now>0 && old>now;
-    if(hasOff) pic.appendChild(el('span','stamp','-'+Math.round((1-now/old)*100)+'%'));
+    var pic=el('div','pic'); var i=img(p);
+    pic.appendChild(i || el('span','ini',(p.nome||'?').trim().charAt(0).toUpperCase()));
+    if(d.on) pic.appendChild(el('span','stamp','-'+d.pct+'%'));
     if(p.maisVendido) pic.appendChild(el('span','hot','Top'));
-    if(p.exemplo) pic.appendChild(el('span','ex','EXEMPLO'));
+    if(p.comboVic) pic.appendChild(el('span','vicpick','Indicação da Vic'));
     a.appendChild(pic);
     var info=el('div','info');
     if(MKT[p.mkt]) info.appendChild(el('span','mkt '+p.mkt, MKT[p.mkt]));
     info.appendChild(el('p','name',p.nome||''));
     var pr=el('div','prices');
-    if(hasOff) pr.appendChild(el('span','old',brl.format(old)));
-    if(now>0) pr.appendChild(el('span','now',brl.format(now)+(p.obs?' '+p.obs:'')));
-    if(hasOff) pr.appendChild(el('span','save','Economize '+brl.format(old-now)));
-    if(p.data){ var dd=p.data.split('-'); pr.appendChild(el('span','seen', velho ? 'Preço pode ter mudado, confira na loja' : 'Preço visto em '+dd[2]+'/'+dd[1])); }
+    if(d.on) pr.appendChild(el('span','old',brl.format(d.old)));
+    if(d.now>0){ var nw=el('span','now',brl.format(d.now)); if(p.obs){ nw.appendChild(document.createTextNode(' ')); nw.appendChild(el('small',null,p.obs)); } pr.appendChild(nw); }
+    if(d.on) pr.appendChild(el('span','save','Economize '+brl.format(d.old-d.now)));
+    if(p.data){ var dd=p.data.split('-'); pr.appendChild(el('span','seen', d.velho ? 'Preço pode ter mudado, confira na loja' : 'Preço visto em '+dd[2]+'/'+dd[1])); }
     info.appendChild(pr);
     if(url) info.appendChild(el('span','go','Ver oferta'));
     a.appendChild(info);
     return a;
   }
 
-  function renderList(tab, main){
-    var head=el('div','sec-head'); head.appendChild(el('h2',null,tab.title));
-    var list=ITEMS.filter(tab.filter);
+  function banner(main){
+    var top=ITEMS.filter(function(p){ return deal(p).on && safeUrl(p.link); })
+      .sort(function(a,b){ return deal(b).pct-deal(a).pct; }).slice(0,5);
+    if(!top.length) return;
+    var box=el('section','banner'); box.setAttribute('aria-label','Maiores descontos');
+    var hd=el('div','banner-head'); hd.appendChild(el('strong',null,'Maiores descontos de hoje')); hd.appendChild(el('span',null,'Toque para ver'));
+    box.appendChild(hd);
+    var track=el('div','slides');
+    top.forEach(function(p){
+      var d=deal(p), s=el('a','slide'); s.href=safeUrl(p.link); s.target='_blank'; s.rel='noopener sponsored';
+      var sp=el('div','sp'); var i=img(p); if(i){ i.loading='eager'; sp.appendChild(i); } s.appendChild(sp);
+      var st=el('div','st');
+      st.appendChild(el('span','off','-'+d.pct+'%'));
+      st.appendChild(el('span','nm',p.nome||''));
+      var pr=el('span','pr'); pr.appendChild(el('s',null,'de '+brl.format(d.old))); pr.appendChild(el('b',null,'por '+brl.format(d.now))); if(p.obs) pr.appendChild(el('small',null,' '+p.obs));
+      st.appendChild(pr);
+      st.appendChild(el('span','cta','Quero ver'));
+      s.appendChild(st); track.appendChild(s);
+    });
+    box.appendChild(track);
+    var dots=el('div','dots'); var btns=[];
+    top.forEach(function(p,k){ var b=el('button'); b.type='button'; b.setAttribute('aria-label','Oferta '+(k+1)); b.onclick=function(){ go(k); restart(); }; dots.appendChild(b); btns.push(b); });
+    box.appendChild(dots);
+    var idx=0;
+    function mark(k){ idx=k; btns.forEach(function(b,j){ b.setAttribute('aria-current', String(j===k)); }); }
+    function go(k){ track.scrollTo({left:track.clientWidth*k}); mark(k); }
+    track.addEventListener('scroll',function(){ var k=Math.round(track.scrollLeft/Math.max(1,track.clientWidth)); if(k!==idx) mark(k); },{passive:true});
+    function restart(){ clearInterval(timer); if(matchMedia('(prefers-reduced-motion: reduce)').matches || top.length<2) return; timer=setInterval(function(){ go((idx+1)%top.length); },5000); }
+    mark(0); restart();
+    box.addEventListener('pointerdown',function(){ clearInterval(timer); });
+    main.appendChild(box);
+  }
+
+  var ICONS = {
+    link:'<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>',
+    bag:'<path d="M5 8h14l-1 12H6z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/>',
+    shield:'<path d="M12 3 5 6v6c0 4 3 7 7 9 4-2 7-5 7-9V6z"/>',
+    cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/><path d="m9 15 2 2 4-4"/>'
+  };
+  function trust(main){
+    var t=el('section','trust'); t.setAttribute('aria-label','Como funciona');
+    [['link','Vai direto pra loja','Toque no produto e ele abre no Mercado Livre, Shopee ou Shein.'],
+     ['bag','Compra pela loja oficial','Pagamento, entrega e troca são feitos pela própria loja.'],
+     ['shield','Sem cadastro','Você não cria conta nem deixa nenhum dado aqui.'],
+     ['cal','Preço com data','Cada oferta mostra o dia em que eu conferi o preço.']].forEach(function(r){
+      var d=el('div'); var i=el('i'); i.innerHTML='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[r[0]]+'</svg>';
+      var tx=el('span'); tx.appendChild(el('b',null,r[1])); tx.appendChild(el('small',null,r[2]));
+      d.appendChild(i); d.appendChild(tx); t.appendChild(d);
+    });
+    main.appendChild(t);
+  }
+
+  function renderList(r, main){
+    var tab=r.tab, sub=r.sub;
+    if(tab.home && !state.q){ banner(main); trust(main); }
+    var head=el('div','sec-head'); var hw=el('div');
+    if(tab.eyebrow) hw.appendChild(el('div','eyebrow',tab.eyebrow));
+    hw.appendChild(el('h2',null, state.q ? 'Resultados da busca' : (sub ? tab.title+': '+sub.label : tab.title)));
+    if(tab.intro && !state.q) hw.appendChild(el('p','intro',tab.intro));
+    head.appendChild(hw);
+    var list;
     if(state.q){ var q=norm(state.q); list=ITEMS.filter(function(p){return norm(p.nome).indexOf(q)>-1;}); }
+    else { list=ITEMS.filter(tab.filter); if(sub) list=list.filter(sub.f); }
     if(state.mkt!=='todos') list=list.filter(function(p){return p.mkt===state.mkt;});
     list.sort(function(a,b){ return String(b.data||'').localeCompare(String(a.data||'')); });
-    head.appendChild(el('small',null, list.length+(list.length===1?' achado':' achados')+(state.q?' para "'+state.q+'"':'')));
+    head.appendChild(el('small',null, list.length+(list.length===1?' achado':' achados')));
     main.appendChild(head);
 
+    if(tab.subs && !state.q){
+      var sb=el('div','subs');
+      var all=el('a',null,'Tudo'); all.href='#'+tab.id; all.setAttribute('aria-current',String(!sub)); sb.appendChild(all);
+      tab.subs.forEach(function(s){ var a=el('a', s.vic?'vic':'', s.label); a.href='#'+tab.id+'-'+s.id; a.setAttribute('aria-current',String(sub===s)); sb.appendChild(a); });
+      main.appendChild(sb);
+    }
     var f=el('div','filters');
     [['todos','Todas as lojas'],['shopee','Shopee'],['mercadolivre','Mercado Livre'],['shein','Shein']].forEach(function(o){
       var b=el('button',null,o[1]); b.type='button'; b.setAttribute('aria-pressed', String(state.mkt===o[0]));
@@ -247,8 +396,9 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
     main.appendChild(f);
 
     if(!list.length){
-      var e=el('div','empty'); e.appendChild(el('strong',null,'Novidades chegando'));
-      e.appendChild(document.createTextNode('Ainda não tem achado aqui. Não encontrou o que queria? '));
+      var e=el('div','empty');
+      e.appendChild(el('strong',null, sub && sub.vic ? 'Meus combos favoritos estão chegando' : 'Novidades chegando'));
+      e.appendChild(document.createTextNode('Ainda não tem achado aqui. Procurando algo específico? '));
       var l=el('a',null,'Me peça um item'); l.href='#pedidos'; e.appendChild(l);
       main.appendChild(e); return;
     }
@@ -258,59 +408,53 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
   function renderPedido(main){
     var head=el('div','sec-head'); head.appendChild(el('h2',null,'Procurando algo específico?')); main.appendChild(head);
     var form=document.createElement('form'); form.className='form'; form.noValidate=true;
-    form.appendChild(el('p','lead','Me conta o que você quer e eu garimpo a melhor oferta pra você nas lojas.'));
+    form.appendChild(el('p','lead','Me conta o que você quer e eu garimpo a melhor oferta pra você nas lojas. Vale pedido de presente também!'));
     function field(id,label,type,ph){
       var w=el('div','field'); var l=el('label',null,label); l.htmlFor=id; w.appendChild(l);
       var i = type==='textarea' ? document.createElement('textarea') : document.createElement('input');
       if(type!=='textarea') i.type=type; i.id=id; i.placeholder=ph||''; w.appendChild(i); return w;
     }
     form.appendChild(field('p-nome','Seu nome','text','Ex.: Ana'));
-    form.appendChild(field('p-item','O que você está procurando?','textarea','Ex.: tênis branco feminino nº 37, até R$ 150'));
+    form.appendChild(field('p-item','O que você está procurando?','textarea','Ex.: presente de amigo secreto até R$ 50 para homem'));
     var row=el('div','row');
     row.appendChild(field('p-preco','Até quanto quer pagar?','text','Ex.: R$ 100'));
     var sw=el('div','field'); var sl=el('label',null,'Loja preferida'); sl.htmlFor='p-loja'; sw.appendChild(sl);
     var sel=document.createElement('select'); sel.id='p-loja';
-    ['Tanto faz','Shopee','Mercado Livre','Shein'].forEach(function(o){ var op=el('option',null,o); sel.appendChild(op); });
+    ['Tanto faz','Shopee','Mercado Livre','Shein'].forEach(function(o){ sel.appendChild(el('option',null,o)); });
     sw.appendChild(sel); row.appendChild(sw); form.appendChild(row);
-
     var btns=el('div','btns');
     var wa=String(CFG.whatsapp||'').replace(/\D/g,'');
-    var send=el('button','btn wa', wa?'Enviar pelo WhatsApp':'Copiar meu pedido'); send.type='submit';
-    btns.appendChild(send);
+    var send=el('button','btn wa', wa?'Enviar pelo WhatsApp':'Copiar meu pedido'); send.type='submit'; btns.appendChild(send);
     var ig=String(CFG.instagram||'').replace(/^@/,'').replace(/[^A-Za-z0-9._]/g,'');
     if(ig){ var a=el('a','btn ig','Ou fale comigo no Instagram'); a.href='https://ig.me/m/'+ig; a.target='_blank'; a.rel='noopener'; btns.appendChild(a); }
     form.appendChild(btns);
     var toast=el('p','toast'); toast.setAttribute('role','status'); form.appendChild(toast);
     form.appendChild(el('p','note', wa?'O WhatsApp abre com a mensagem pronta. É só tocar em enviar.':'Depois de copiar, cole a mensagem no meu direct do Instagram ou do TikTok.'));
-
     form.addEventListener('submit',function(ev){
       ev.preventDefault();
-      var item=document.getElementById('p-item').value.trim();
-      if(!item){ toast.textContent='Escreva o que você procura antes de enviar.'; document.getElementById('p-item').focus(); return; }
+      var it=document.getElementById('p-item'); var item=it.value.trim();
+      if(!item){ toast.textContent='Escreva o que você procura antes de enviar.'; it.focus(); return; }
       var nome=document.getElementById('p-nome').value.trim(), preco=document.getElementById('p-preco').value.trim(), loja=sel.value;
       var msg='Oi! Vim pela Vitrine da Vic.\n'+(nome?'Meu nome é '+nome+'.\n':'')+'Estou procurando: '+item+(preco?'\nAté: '+preco:'')+'\nLoja preferida: '+loja;
       if(wa){ var link=el('a'); link.href='https://wa.me/'+wa+'?text='+encodeURIComponent(msg); link.target='_blank'; link.rel='noopener'; document.body.appendChild(link); link.click(); link.remove(); toast.textContent='Abrindo o WhatsApp...'; return; }
-      var done=function(){ toast.textContent='Pedido copiado! Agora é só colar no meu direct.'; };
-      try{ navigator.clipboard.writeText(msg).then(done,function(){ fallback(msg); }); }catch(e){ fallback(msg); }
-      function fallback(m){ var t=document.getElementById('p-item'); t.value=m; t.select(); toast.textContent='Selecionei o texto. Copie e cole no meu direct.'; }
+      function fallback(){ it.value=msg; it.select(); toast.textContent='Selecionei o texto. Copie e cole no meu direct.'; }
+      try{ navigator.clipboard.writeText(msg).then(function(){ toast.textContent='Pedido copiado! Agora é só colar no meu direct.'; },fallback); }catch(e){ fallback(); }
     });
     main.appendChild(form);
   }
 
   function render(){
-    renderTabs();
+    clearInterval(timer);
+    var r=route(); renderTabs(r.tab);
     var main=document.getElementById('main'); main.textContent='';
-    var tab=current();
-    if(tab.pedido) renderPedido(main); else renderList(tab, main);
+    if(r.tab.pedido) renderPedido(main); else renderList(r, main);
   }
-
   var qi=document.getElementById('q');
-  qi.addEventListener('input',function(){ state.q=qi.value.trim(); if(current().pedido && state.q){ location.hash='ofertas'; } else render(); });
-  window.addEventListener('hashchange',function(){ window.scrollTo(0,0); render(); });
+  qi.addEventListener('input',function(){ state.q=qi.value.trim(); render(); });
+  window.addEventListener('hashchange',function(){ state.q=''; qi.value=''; window.scrollTo(0,0); render(); });
   render();
 })();
 </script>
-
 <script>if('serviceWorker' in navigator){addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});}</script>
 </body>
 </html>
