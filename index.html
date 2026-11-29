@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Vitrine de Achadinhos</title>
+<title>Vitrine da Vic</title>
 <meta name="theme-color" content="#D62F6B">
-<meta name="description" content="Os melhores achadinhos da Shopee, Mercado Livre e Shein num lugar só.">
+<meta name="description" content="Vitrine da Vic: os melhores achadinhos da Shopee, Mercado Livre e Shein num lugar só.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Achadinhos">
+<meta name="apple-mobile-web-app-title" content="Vitrine da Vic">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;font:14px system-ui,sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -116,7 +116,7 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
   <div class="wrap">
     <div class="brand">
       <div>
-        <h1 id="brandName">Vitrine de <span>Achadinhos</span></h1>
+        <h1 id="brandName">Vitrine da <span>Vic</span></h1>
         <p>Shopee, Mercado Livre e Shein num lugar só</p>
       </div>
     </div>
@@ -288,7 +288,7 @@ footer{color:var(--muted);font-size:.78rem;padding-block:0 32px}
       var item=document.getElementById('p-item').value.trim();
       if(!item){ toast.textContent='Escreva o que você procura antes de enviar.'; document.getElementById('p-item').focus(); return; }
       var nome=document.getElementById('p-nome').value.trim(), preco=document.getElementById('p-preco').value.trim(), loja=sel.value;
-      var msg='Oi! Vim pela sua vitrine de achadinhos.\n'+(nome?'Meu nome é '+nome+'.\n':'')+'Estou procurando: '+item+(preco?'\nAté: '+preco:'')+'\nLoja preferida: '+loja;
+      var msg='Oi! Vim pela Vitrine da Vic.\n'+(nome?'Meu nome é '+nome+'.\n':'')+'Estou procurando: '+item+(preco?'\nAté: '+preco:'')+'\nLoja preferida: '+loja;
       if(wa){ var link=el('a'); link.href='https://wa.me/'+wa+'?text='+encodeURIComponent(msg); link.target='_blank'; link.rel='noopener'; document.body.appendChild(link); link.click(); link.remove(); toast.textContent='Abrindo o WhatsApp...'; return; }
       var done=function(){ toast.textContent='Pedido copiado! Agora é só colar no meu direct.'; };
       try{ navigator.clipboard.writeText(msg).then(done,function(){ fallback(msg); }); }catch(e){ fallback(msg); }

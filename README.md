@@ -1,4 +1,4 @@
-# Vitrine de Achadinhos
+# Vitrine da Vic
 
 Site de ofertas de afiliada (Shopee, Mercado Livre e Shein), publicado no GitHub Pages em https://victoriamssaraiva-cmyk.github.io/vitrinedeachadinhos/
 
