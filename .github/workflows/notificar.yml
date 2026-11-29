@@ -3,7 +3,12 @@ on:
   schedule:
     - cron: '0 15 * * *'   # 12h (Brasília)
     - cron: '0 23 * * *'   # 20h (Brasília)
-  workflow_dispatch: {}
+  workflow_dispatch:
+    inputs:
+      teste:
+        description: 'Mandar só uma notificação de teste'
+        type: boolean
+        default: false
 permissions:
   contents: write
 jobs:
@@ -17,6 +22,7 @@ jobs:
       - run: node scripts/notificar.mjs
         env:
           ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
+          TESTE: ${{ inputs.teste }}
       - name: Guardar quais já foram avisadas
         run: |
           if [ -n "$(git status --porcelain notificados.json)" ]; then

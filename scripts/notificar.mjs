@@ -8,6 +8,15 @@ const m = html.match(/<script id="produtos" type="application\/json">([\s\S]*?)<
 const itens = JSON.parse(m[1]);
 const feitos = fs.existsSync('notificados.json') ? JSON.parse(fs.readFileSync('notificados.json', 'utf8')) : [];
 const hoje = Date.now();
+if (process.env.TESTE === 'true') {
+  if (!KEY) { console.log('Falta o secret ONESIGNAL_REST_KEY.'); process.exit(1); }
+  const corpo = { app_id: APP_ID, target_channel: 'push', included_segments: ['Total Subscriptions'],
+    headings: { en: '🔔 Teste da Vitrine da Vic', pt: '🔔 Teste da Vitrine da Vic' },
+    contents: { en: 'Se você recebeu isso, os avisos de ofertas relâmpago estão funcionando!', pt: 'Se você recebeu isso, os avisos de ofertas relâmpago estão funcionando!' },
+    url: 'https://vitrinedavic.com.br/' };
+  const r = await fetch('https://api.onesignal.com/notifications', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Key ' + KEY }, body: JSON.stringify(corpo) });
+  console.log(r.status, await r.text()); process.exit(r.ok ? 0 : 1);
+}
 const brl = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const pend = itens.filter(p => p.relampago && !feitos.includes(p.id) && p.link && p.data &&
   (hoje - new Date(p.data + 'T12:00:00-03:00').getTime()) / 864e5 <= 2)
