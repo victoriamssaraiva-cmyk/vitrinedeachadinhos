@@ -206,6 +206,10 @@ nav a.navt[aria-current="page"] .ic{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var
 nav a.navt.xmas .lb{color:var(--xmas)}
 nav a.navt .hat{top:-14px;left:-12px;transform:rotate(-22deg)}
 nav a.navt:active .ic{transform:scale(.94)}
+
+/* Fundo em degradê na cor da aba */
+body{--pa:#8B5CF666;--pb:#FF4D8D55;background:radial-gradient(70% 45% at 100% 0%,var(--pa),transparent 70%),radial-gradient(70% 45% at 0% 100%,var(--pb),transparent 70%),#15111F;background-attachment:fixed;min-height:100vh}
+header{background:rgba(24,19,36,.72);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 </style>
 </head>
 <body>
@@ -558,6 +562,7 @@ nav a.navt:active .ic{transform:scale(.94)}
   function render(){
     clearInterval(timer);
     var r=route(); renderTabs(r.tab);
+    var pth=r.tab.theme||NAVX[r.tab.id]; if(pth){ document.body.style.setProperty('--pa',pth.a+'66'); document.body.style.setProperty('--pb',pth.b+'55'); }
     var main=document.getElementById('main'); main.textContent='';
     if(r.tab.pedido) renderPedido(main); else renderList(r, main);
   }
