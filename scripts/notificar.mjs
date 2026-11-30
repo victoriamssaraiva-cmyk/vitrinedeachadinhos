@@ -17,6 +17,14 @@ if (process.env.TESTE === 'true') {
   const r = await fetch('https://api.onesignal.com/notifications', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Key ' + KEY }, body: JSON.stringify(corpo) });
   console.log(r.status, await r.text()); process.exit(r.ok ? 0 : 1);
 }
+if (process.env.TITULO && process.env.MENSAGEM) {
+  if (!KEY) { console.log('Falta o secret ONESIGNAL_REST_KEY.'); process.exit(1); }
+  const corpo = { app_id: APP_ID, target_channel: 'push', included_segments: ['Total Subscriptions'],
+    headings: { en: process.env.TITULO, pt: process.env.TITULO }, contents: { en: process.env.MENSAGEM, pt: process.env.MENSAGEM },
+    url: process.env.LINK || 'https://vitrinedavic.com.br/' };
+  const r = await fetch('https://api.onesignal.com/notifications', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Key ' + KEY }, body: JSON.stringify(corpo) });
+  console.log(r.status, await r.text()); process.exit(r.ok ? 0 : 1);
+}
 const brl = n => n.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
 const pend = itens.filter(p => p.relampago && !feitos.includes(p.id) && p.link && p.data &&
   (hoje - new Date(p.data + 'T12:00:00-03:00').getTime()) / 864e5 <= 2)

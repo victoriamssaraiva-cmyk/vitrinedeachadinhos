@@ -9,6 +9,18 @@ on:
         description: 'Mandar só uma notificação de teste'
         type: boolean
         default: false
+      titulo:
+        description: 'Aviso avulso: título (deixe vazio para o normal)'
+        type: string
+        default: ''
+      mensagem:
+        description: 'Aviso avulso: texto'
+        type: string
+        default: ''
+      link:
+        description: 'Aviso avulso: link (padrão: o site)'
+        type: string
+        default: ''
 permissions:
   contents: write
 jobs:
@@ -23,6 +35,9 @@ jobs:
         env:
           ONESIGNAL_REST_KEY: ${{ secrets.ONESIGNAL_REST_KEY }}
           TESTE: ${{ inputs.teste }}
+          TITULO: ${{ inputs.titulo }}
+          MENSAGEM: ${{ inputs.mensagem }}
+          LINK: ${{ inputs.link }}
       - name: Guardar quais já foram avisadas
         run: |
           if [ -n "$(git status --porcelain notificados.json)" ]; then
